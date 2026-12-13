@@ -1,0 +1,418 @@
+{
+  "tool": "cloud-incident-response-evidence-checker",
+  "version": "1.0.0",
+  "name": "growing SaaS estate (synthetic)",
+  "provider": "azure",
+  "score": 76.7,
+  "grade": "B",
+  "verdict": "MOSTLY READY",
+  "components": {
+    "coverage": 33.1,
+    "protection": 32.1,
+    "freshness": 11.4
+  },
+  "evidence_present": 13,
+  "evidence_expected": 14,
+  "gaps_by_phase": {
+    "preparation": {
+      "evidence_types": 0,
+      "present": 0,
+      "missing": [],
+      "phase_score": 76.7,
+      "note": "Inferred from overall verified coverage; preparation is proven by tested, owned pipelines."
+    },
+    "detection": {
+      "evidence_types": 5,
+      "present": 5,
+      "missing": [],
+      "phase_score": 84.4
+    },
+    "analysis": {
+      "evidence_types": 5,
+      "present": 4,
+      "missing": [
+        "database_audit_log"
+      ],
+      "phase_score": 59.4
+    },
+    "containment": {
+      "evidence_types": 1,
+      "present": 1,
+      "missing": [],
+      "phase_score": 95.0
+    },
+    "eradication": {
+      "evidence_types": 0,
+      "present": 0,
+      "missing": [],
+      "phase_score": 95.0,
+      "note": "Inferred from containment evidence (forensic inventory) plus audit logs."
+    },
+    "recovery": {
+      "evidence_types": 1,
+      "present": 1,
+      "missing": [],
+      "phase_score": 90.0
+    },
+    "lessons_learned": {
+      "evidence_types": 2,
+      "present": 2,
+      "missing": [],
+      "phase_score": 85.0
+    }
+  },
+  "evidence": [
+    {
+      "type": "cloud_audit_log",
+      "phase": "detection",
+      "critical": true,
+      "present": true,
+      "score": 72.0,
+      "components": {
+        "coverage": 34.0,
+        "protection": 28.0,
+        "freshness": 10.0,
+        "total": 72.0
+      },
+      "mitre_attack_cloud": "T1078 Valid Accounts; T1562 Impair Defenses"
+    },
+    {
+      "type": "identity_signin_log",
+      "phase": "detection",
+      "critical": true,
+      "present": true,
+      "score": 94.0,
+      "components": {
+        "coverage": 36.0,
+        "protection": 43.0,
+        "freshness": 15.0,
+        "total": 94.0
+      },
+      "mitre_attack_cloud": "T1078 Valid Accounts; T1110 Brute Force"
+    },
+    {
+      "type": "network_flow_log",
+      "phase": "analysis",
+      "critical": false,
+      "present": true,
+      "score": 48.0,
+      "components": {
+        "coverage": 28.0,
+        "protection": 15.0,
+        "freshness": 5.0,
+        "total": 48.0
+      },
+      "mitre_attack_cloud": "T1041 Exfiltration Over C2 Channel; T1021 Remote Services"
+    },
+    {
+      "type": "dns_query_log",
+      "phase": "analysis",
+      "critical": false,
+      "present": true,
+      "score": 92.0,
+      "components": {
+        "coverage": 34.0,
+        "protection": 43.0,
+        "freshness": 15.0,
+        "total": 92.0
+      },
+      "mitre_attack_cloud": "T1071.004 DNS; T1048 Exfiltration Over Alternative Protocol"
+    },
+    {
+      "type": "edr_telemetry",
+      "phase": "detection",
+      "critical": true,
+      "present": true,
+      "score": 90.0,
+      "components": {
+        "coverage": 30.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 90.0
+      },
+      "mitre_attack_cloud": "T1059 Command and Scripting Interpreter; T1055 Process Injection"
+    },
+    {
+      "type": "storage_access_log",
+      "phase": "analysis",
+      "critical": true,
+      "present": true,
+      "score": 72.0,
+      "components": {
+        "coverage": 32.0,
+        "protection": 25.0,
+        "freshness": 15.0,
+        "total": 72.0
+      },
+      "mitre_attack_cloud": "T1530 Data from Cloud Storage; T1567 Exfiltration Over Web Service"
+    },
+    {
+      "type": "database_audit_log",
+      "phase": "analysis",
+      "critical": false,
+      "present": false,
+      "score": 0.0,
+      "components": {
+        "coverage": 0.0,
+        "protection": 0.0,
+        "freshness": 0.0,
+        "total": 0.0
+      },
+      "mitre_attack_cloud": "T1005 Data from Local System; T1213 Data from Information Repositories"
+    },
+    {
+      "type": "kubernetes_audit_log",
+      "phase": "detection",
+      "critical": false,
+      "present": true,
+      "score": 70.0,
+      "components": {
+        "coverage": 32.0,
+        "protection": 28.0,
+        "freshness": 10.0,
+        "total": 70.0
+      },
+      "mitre_attack_cloud": "T1610 Deploy Container; T1609 Container Administration Command"
+    },
+    {
+      "type": "load_balancer_log",
+      "phase": "analysis",
+      "critical": false,
+      "present": true,
+      "score": 85.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 30.0,
+        "freshness": 15.0,
+        "total": 85.0
+      },
+      "mitre_attack_cloud": "T1190 Exploit Public-Facing Application"
+    },
+    {
+      "type": "email_gateway_log",
+      "phase": "detection",
+      "critical": false,
+      "present": true,
+      "score": 96.0,
+      "components": {
+        "coverage": 38.0,
+        "protection": 43.0,
+        "freshness": 15.0,
+        "total": 96.0
+      },
+      "mitre_attack_cloud": "T1566 Phishing"
+    },
+    {
+      "type": "backup_snapshot_catalog",
+      "phase": "recovery",
+      "critical": true,
+      "present": true,
+      "score": 90.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 5.0,
+        "total": 90.0
+      },
+      "mitre_attack_cloud": "T1490 Inhibit System Recovery; T1486 Data Encrypted for Impact"
+    },
+    {
+      "type": "forensic_image_inventory",
+      "phase": "containment",
+      "critical": false,
+      "present": true,
+      "score": 95.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 10.0,
+        "total": 95.0
+      },
+      "mitre_attack_cloud": "T1070 Indicator Removal; T1562 Impair Defenses"
+    },
+    {
+      "type": "incident_timeline",
+      "phase": "lessons_learned",
+      "critical": false,
+      "present": true,
+      "score": 85.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 30.0,
+        "freshness": 15.0,
+        "total": 85.0
+      },
+      "mitre_attack_cloud": "TA0005 Defense Evasion (timeline reconstruction)"
+    },
+    {
+      "type": "lessons_learned_register",
+      "phase": "lessons_learned",
+      "critical": false,
+      "present": true,
+      "score": 85.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 30.0,
+        "freshness": 15.0,
+        "total": 85.0
+      },
+      "mitre_attack_cloud": "TA0005 Defense Evasion (detection improvement loop)"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "evidence_type": "cloud_audit_log",
+      "phase": "detection",
+      "title": "Evidence not immutable: cloud_audit_log",
+      "detail": "An attacker with admin rights could delete or alter this evidence before responders see it.",
+      "mitre_attack_cloud": "T1078 Valid Accounts; T1562 Impair Defenses",
+      "fix": "Enable the provider audit trail in every account/region and ship it to a locked, central log account."
+    },
+    {
+      "severity": "high",
+      "evidence_type": "database_audit_log",
+      "phase": "analysis",
+      "title": "Missing evidence: database_audit_log",
+      "detail": "No enabled database audit log declared; analysis decisions would rely on guesswork.",
+      "mitre_attack_cloud": "T1005 Data from Local System; T1213 Data from Information Repositories",
+      "fix": "Turn on database audit logging for authentication, privilege grants and bulk reads/exports."
+    },
+    {
+      "severity": "high",
+      "evidence_type": "edr_telemetry",
+      "phase": "detection",
+      "title": "Partial coverage: edr_telemetry",
+      "detail": "Declared coverage is 75%; blind accounts/regions/workloads remain.",
+      "mitre_attack_cloud": "T1059 Command and Scripting Interpreter; T1055 Process Injection",
+      "fix": "Deploy EDR to cloud workloads and forward process, file and network telemetry off-host."
+    },
+    {
+      "severity": "high",
+      "evidence_type": "incident_timeline",
+      "phase": "lessons_learned",
+      "title": "Evidence not immutable: incident_timeline",
+      "detail": "An attacker with admin rights could delete or alter this evidence before responders see it.",
+      "mitre_attack_cloud": "TA0005 Defense Evasion (timeline reconstruction)",
+      "fix": "Keep a single timestamped incident timeline/ticket record for every declared incident."
+    },
+    {
+      "severity": "high",
+      "evidence_type": "kubernetes_audit_log",
+      "phase": "detection",
+      "title": "Evidence not immutable: kubernetes_audit_log",
+      "detail": "An attacker with admin rights could delete or alter this evidence before responders see it.",
+      "mitre_attack_cloud": "T1610 Deploy Container; T1609 Container Administration Command",
+      "fix": "Enable the Kubernetes API audit log and forward it outside the cluster."
+    },
+    {
+      "severity": "high",
+      "evidence_type": "lessons_learned_register",
+      "phase": "lessons_learned",
+      "title": "Evidence not immutable: lessons_learned_register",
+      "detail": "An attacker with admin rights could delete or alter this evidence before responders see it.",
+      "mitre_attack_cloud": "TA0005 Defense Evasion (detection improvement loop)",
+      "fix": "Record post-incident actions and verify each detection/evidence gap found is actually closed."
+    },
+    {
+      "severity": "high",
+      "evidence_type": "network_flow_log",
+      "phase": "analysis",
+      "title": "Evidence not immutable: network_flow_log",
+      "detail": "An attacker with admin rights could delete or alter this evidence before responders see it.",
+      "mitre_attack_cloud": "T1041 Exfiltration Over C2 Channel; T1021 Remote Services",
+      "fix": "Enable VPC/VNet flow logs on all production networks and retain them centrally."
+    },
+    {
+      "severity": "high",
+      "evidence_type": "storage_access_log",
+      "phase": "analysis",
+      "title": "Evidence not immutable: storage_access_log",
+      "detail": "An attacker with admin rights could delete or alter this evidence before responders see it.",
+      "mitre_attack_cloud": "T1530 Data from Cloud Storage; T1567 Exfiltration Over Web Service",
+      "fix": "Enable object-level access logging on storage buckets/containers holding sensitive data."
+    },
+    {
+      "severity": "high",
+      "evidence_type": "storage_access_log",
+      "phase": "analysis",
+      "title": "Short retention: storage_access_log",
+      "detail": "Retention is 60 day(s); slow intrusions are usually found after 90 days.",
+      "mitre_attack_cloud": "T1530 Data from Cloud Storage; T1567 Exfiltration Over Web Service",
+      "fix": "Enable object-level access logging on storage buckets/containers holding sensitive data."
+    },
+    {
+      "severity": "medium",
+      "evidence_type": "backup_snapshot_catalog",
+      "phase": "recovery",
+      "title": "Collection not verified recently: backup_snapshot_catalog",
+      "detail": "Last verified 100 day(s) ago; silent pipeline failures go unnoticed.",
+      "mitre_attack_cloud": "T1490 Inhibit System Recovery; T1486 Data Encrypted for Impact",
+      "fix": "Maintain an immutable, inventoried snapshot/backup catalog with tested restore points."
+    },
+    {
+      "severity": "medium",
+      "evidence_type": "load_balancer_log",
+      "phase": "analysis",
+      "title": "Evidence not centralized: load_balancer_log",
+      "detail": "Logs left in the compromised account can be lost with it and slow cross-account correlation.",
+      "mitre_attack_cloud": "T1190 Exploit Public-Facing Application",
+      "fix": "Keep load-balancer / API-gateway access logs with source IP, path, status and user agent."
+    },
+    {
+      "severity": "medium",
+      "evidence_type": "load_balancer_log",
+      "phase": "analysis",
+      "title": "Short retention: load_balancer_log",
+      "detail": "Retention is 45 day(s); slow intrusions are usually found after 90 days.",
+      "mitre_attack_cloud": "T1190 Exploit Public-Facing Application",
+      "fix": "Keep load-balancer / API-gateway access logs with source IP, path, status and user agent."
+    },
+    {
+      "severity": "medium",
+      "evidence_type": "network_flow_log",
+      "phase": "analysis",
+      "title": "Collection not verified recently: network_flow_log",
+      "detail": "Last verified 120 day(s) ago; silent pipeline failures go unnoticed.",
+      "mitre_attack_cloud": "T1041 Exfiltration Over C2 Channel; T1021 Remote Services",
+      "fix": "Enable VPC/VNet flow logs on all production networks and retain them centrally."
+    },
+    {
+      "severity": "medium",
+      "evidence_type": "network_flow_log",
+      "phase": "analysis",
+      "title": "Evidence not centralized: network_flow_log",
+      "detail": "Logs left in the compromised account can be lost with it and slow cross-account correlation.",
+      "mitre_attack_cloud": "T1041 Exfiltration Over C2 Channel; T1021 Remote Services",
+      "fix": "Enable VPC/VNet flow logs on all production networks and retain them centrally."
+    },
+    {
+      "severity": "medium",
+      "evidence_type": "network_flow_log",
+      "phase": "analysis",
+      "title": "Partial coverage: network_flow_log",
+      "detail": "Declared coverage is 70%; blind accounts/regions/workloads remain.",
+      "mitre_attack_cloud": "T1041 Exfiltration Over C2 Channel; T1021 Remote Services",
+      "fix": "Enable VPC/VNet flow logs on all production networks and retain them centrally."
+    },
+    {
+      "severity": "medium",
+      "evidence_type": "network_flow_log",
+      "phase": "analysis",
+      "title": "Short retention: network_flow_log",
+      "detail": "Retention is 30 day(s); slow intrusions are usually found after 90 days.",
+      "mitre_attack_cloud": "T1041 Exfiltration Over C2 Channel; T1021 Remote Services",
+      "fix": "Enable VPC/VNet flow logs on all production networks and retain them centrally."
+    },
+    {
+      "severity": "low",
+      "evidence_type": "incident_timeline",
+      "phase": "lessons_learned",
+      "title": "No named owner: incident_timeline",
+      "detail": "Unowned evidence pipelines break quietly and nobody is paged.",
+      "mitre_attack_cloud": "TA0005 Defense Evasion (timeline reconstruction)",
+      "fix": "Keep a single timestamped incident timeline/ticket record for every declared incident."
+    }
+  ],
+  "summary": "13/14 evidence types enabled; 17 finding(s), 0 critical."
+}

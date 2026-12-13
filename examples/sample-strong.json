@@ -1,0 +1,160 @@
+{
+  "name": "fintech production estate (synthetic)",
+  "provider": "aws",
+  "sources": [
+    {
+      "type": "cloud_audit_log",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    },
+    {
+      "type": "identity_signin_log",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    },
+    {
+      "type": "network_flow_log",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    },
+    {
+      "type": "dns_query_log",
+      "enabled": true,
+      "retention_days": 180,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 45,
+      "owner": "ir-team"
+    },
+    {
+      "type": "edr_telemetry",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    },
+    {
+      "type": "storage_access_log",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    },
+    {
+      "type": "database_audit_log",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    },
+    {
+      "type": "kubernetes_audit_log",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    },
+    {
+      "type": "load_balancer_log",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    },
+    {
+      "type": "email_gateway_log",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    },
+    {
+      "type": "backup_snapshot_catalog",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    },
+    {
+      "type": "forensic_image_inventory",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    },
+    {
+      "type": "incident_timeline",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    },
+    {
+      "type": "lessons_learned_register",
+      "enabled": true,
+      "retention_days": 400,
+      "immutable": true,
+      "centralized": true,
+      "time_synchronized": true,
+      "coverage_percent": 100,
+      "last_verified_days_ago": 7,
+      "owner": "ir-team"
+    }
+  ]
+}

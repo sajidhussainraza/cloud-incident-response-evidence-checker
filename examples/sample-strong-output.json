@@ -1,0 +1,262 @@
+{
+  "tool": "cloud-incident-response-evidence-checker",
+  "version": "1.0.0",
+  "name": "fintech production estate (synthetic)",
+  "provider": "aws",
+  "score": 99.5,
+  "grade": "A",
+  "verdict": "READY",
+  "components": {
+    "coverage": 40.0,
+    "protection": 44.9,
+    "freshness": 14.6
+  },
+  "evidence_present": 14,
+  "evidence_expected": 14,
+  "gaps_by_phase": {
+    "preparation": {
+      "evidence_types": 0,
+      "present": 0,
+      "missing": [],
+      "phase_score": 99.5,
+      "note": "Inferred from overall verified coverage; preparation is proven by tested, owned pipelines."
+    },
+    "detection": {
+      "evidence_types": 5,
+      "present": 5,
+      "missing": [],
+      "phase_score": 100.0
+    },
+    "analysis": {
+      "evidence_types": 5,
+      "present": 5,
+      "missing": [],
+      "phase_score": 98.6
+    },
+    "containment": {
+      "evidence_types": 1,
+      "present": 1,
+      "missing": [],
+      "phase_score": 100.0
+    },
+    "eradication": {
+      "evidence_types": 0,
+      "present": 0,
+      "missing": [],
+      "phase_score": 100.0,
+      "note": "Inferred from containment evidence (forensic inventory) plus audit logs."
+    },
+    "recovery": {
+      "evidence_types": 1,
+      "present": 1,
+      "missing": [],
+      "phase_score": 100.0
+    },
+    "lessons_learned": {
+      "evidence_types": 2,
+      "present": 2,
+      "missing": [],
+      "phase_score": 100.0
+    }
+  },
+  "evidence": [
+    {
+      "type": "cloud_audit_log",
+      "phase": "detection",
+      "critical": true,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "T1078 Valid Accounts; T1562 Impair Defenses"
+    },
+    {
+      "type": "identity_signin_log",
+      "phase": "detection",
+      "critical": true,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "T1078 Valid Accounts; T1110 Brute Force"
+    },
+    {
+      "type": "network_flow_log",
+      "phase": "analysis",
+      "critical": false,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "T1041 Exfiltration Over C2 Channel; T1021 Remote Services"
+    },
+    {
+      "type": "dns_query_log",
+      "phase": "analysis",
+      "critical": false,
+      "present": true,
+      "score": 93.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 43.0,
+        "freshness": 10.0,
+        "total": 93.0
+      },
+      "mitre_attack_cloud": "T1071.004 DNS; T1048 Exfiltration Over Alternative Protocol"
+    },
+    {
+      "type": "edr_telemetry",
+      "phase": "detection",
+      "critical": true,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "T1059 Command and Scripting Interpreter; T1055 Process Injection"
+    },
+    {
+      "type": "storage_access_log",
+      "phase": "analysis",
+      "critical": true,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "T1530 Data from Cloud Storage; T1567 Exfiltration Over Web Service"
+    },
+    {
+      "type": "database_audit_log",
+      "phase": "analysis",
+      "critical": false,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "T1005 Data from Local System; T1213 Data from Information Repositories"
+    },
+    {
+      "type": "kubernetes_audit_log",
+      "phase": "detection",
+      "critical": false,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "T1610 Deploy Container; T1609 Container Administration Command"
+    },
+    {
+      "type": "load_balancer_log",
+      "phase": "analysis",
+      "critical": false,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "T1190 Exploit Public-Facing Application"
+    },
+    {
+      "type": "email_gateway_log",
+      "phase": "detection",
+      "critical": false,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "T1566 Phishing"
+    },
+    {
+      "type": "backup_snapshot_catalog",
+      "phase": "recovery",
+      "critical": true,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "T1490 Inhibit System Recovery; T1486 Data Encrypted for Impact"
+    },
+    {
+      "type": "forensic_image_inventory",
+      "phase": "containment",
+      "critical": false,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "T1070 Indicator Removal; T1562 Impair Defenses"
+    },
+    {
+      "type": "incident_timeline",
+      "phase": "lessons_learned",
+      "critical": false,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "TA0005 Defense Evasion (timeline reconstruction)"
+    },
+    {
+      "type": "lessons_learned_register",
+      "phase": "lessons_learned",
+      "critical": false,
+      "present": true,
+      "score": 100.0,
+      "components": {
+        "coverage": 40.0,
+        "protection": 45.0,
+        "freshness": 15.0,
+        "total": 100.0
+      },
+      "mitre_attack_cloud": "TA0005 Defense Evasion (detection improvement loop)"
+    }
+  ],
+  "findings": [],
+  "summary": "14/14 evidence types enabled; 0 finding(s), 0 critical."
+}

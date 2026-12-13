@@ -1,0 +1,88 @@
+Cloud Incident Response Evidence Checker v1.0.0
+Estate: growing SaaS estate (synthetic)  Provider: azure
+Readiness score: 76.7/100  Grade: B  Verdict: MOSTLY READY
+Components (avg per evidence type): coverage 33.1/40, protection 32.1/45, freshness 11.4/15
+13/14 evidence types enabled; 17 finding(s), 0 critical.
+
+Gaps by incident-response phase:
+  preparation      score 76.7  present 0/0  missing: none
+                   note: Inferred from overall verified coverage; preparation is proven by tested, owned pipelines.
+  detection        score 84.4  present 5/5  missing: none
+  analysis         score 59.4  present 4/5  missing: database_audit_log
+  containment      score 95.0  present 1/1  missing: none
+  eradication      score 95.0  present 0/0  missing: none
+                   note: Inferred from containment evidence (forensic inventory) plus audit logs.
+  recovery         score 90.0  present 1/1  missing: none
+  lessons_learned  score 85.0  present 2/2  missing: none
+
+Findings (most severe first):
+  [HIGH] Evidence not immutable: cloud_audit_log (phase: detection)
+      An attacker with admin rights could delete or alter this evidence before responders see it.
+      MITRE ATT&CK (Cloud): T1078 Valid Accounts; T1562 Impair Defenses
+      Fix: Enable the provider audit trail in every account/region and ship it to a locked, central log account.
+  [HIGH] Missing evidence: database_audit_log (phase: analysis)
+      No enabled database audit log declared; analysis decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): T1005 Data from Local System; T1213 Data from Information Repositories
+      Fix: Turn on database audit logging for authentication, privilege grants and bulk reads/exports.
+  [HIGH] Partial coverage: edr_telemetry (phase: detection)
+      Declared coverage is 75%; blind accounts/regions/workloads remain.
+      MITRE ATT&CK (Cloud): T1059 Command and Scripting Interpreter; T1055 Process Injection
+      Fix: Deploy EDR to cloud workloads and forward process, file and network telemetry off-host.
+  [HIGH] Evidence not immutable: incident_timeline (phase: lessons_learned)
+      An attacker with admin rights could delete or alter this evidence before responders see it.
+      MITRE ATT&CK (Cloud): TA0005 Defense Evasion (timeline reconstruction)
+      Fix: Keep a single timestamped incident timeline/ticket record for every declared incident.
+  [HIGH] Evidence not immutable: kubernetes_audit_log (phase: detection)
+      An attacker with admin rights could delete or alter this evidence before responders see it.
+      MITRE ATT&CK (Cloud): T1610 Deploy Container; T1609 Container Administration Command
+      Fix: Enable the Kubernetes API audit log and forward it outside the cluster.
+  [HIGH] Evidence not immutable: lessons_learned_register (phase: lessons_learned)
+      An attacker with admin rights could delete or alter this evidence before responders see it.
+      MITRE ATT&CK (Cloud): TA0005 Defense Evasion (detection improvement loop)
+      Fix: Record post-incident actions and verify each detection/evidence gap found is actually closed.
+  [HIGH] Evidence not immutable: network_flow_log (phase: analysis)
+      An attacker with admin rights could delete or alter this evidence before responders see it.
+      MITRE ATT&CK (Cloud): T1041 Exfiltration Over C2 Channel; T1021 Remote Services
+      Fix: Enable VPC/VNet flow logs on all production networks and retain them centrally.
+  [HIGH] Evidence not immutable: storage_access_log (phase: analysis)
+      An attacker with admin rights could delete or alter this evidence before responders see it.
+      MITRE ATT&CK (Cloud): T1530 Data from Cloud Storage; T1567 Exfiltration Over Web Service
+      Fix: Enable object-level access logging on storage buckets/containers holding sensitive data.
+  [HIGH] Short retention: storage_access_log (phase: analysis)
+      Retention is 60 day(s); slow intrusions are usually found after 90 days.
+      MITRE ATT&CK (Cloud): T1530 Data from Cloud Storage; T1567 Exfiltration Over Web Service
+      Fix: Enable object-level access logging on storage buckets/containers holding sensitive data.
+  [MEDIUM] Collection not verified recently: backup_snapshot_catalog (phase: recovery)
+      Last verified 100 day(s) ago; silent pipeline failures go unnoticed.
+      MITRE ATT&CK (Cloud): T1490 Inhibit System Recovery; T1486 Data Encrypted for Impact
+      Fix: Maintain an immutable, inventoried snapshot/backup catalog with tested restore points.
+  [MEDIUM] Evidence not centralized: load_balancer_log (phase: analysis)
+      Logs left in the compromised account can be lost with it and slow cross-account correlation.
+      MITRE ATT&CK (Cloud): T1190 Exploit Public-Facing Application
+      Fix: Keep load-balancer / API-gateway access logs with source IP, path, status and user agent.
+  [MEDIUM] Short retention: load_balancer_log (phase: analysis)
+      Retention is 45 day(s); slow intrusions are usually found after 90 days.
+      MITRE ATT&CK (Cloud): T1190 Exploit Public-Facing Application
+      Fix: Keep load-balancer / API-gateway access logs with source IP, path, status and user agent.
+  [MEDIUM] Collection not verified recently: network_flow_log (phase: analysis)
+      Last verified 120 day(s) ago; silent pipeline failures go unnoticed.
+      MITRE ATT&CK (Cloud): T1041 Exfiltration Over C2 Channel; T1021 Remote Services
+      Fix: Enable VPC/VNet flow logs on all production networks and retain them centrally.
+  [MEDIUM] Evidence not centralized: network_flow_log (phase: analysis)
+      Logs left in the compromised account can be lost with it and slow cross-account correlation.
+      MITRE ATT&CK (Cloud): T1041 Exfiltration Over C2 Channel; T1021 Remote Services
+      Fix: Enable VPC/VNet flow logs on all production networks and retain them centrally.
+  [MEDIUM] Partial coverage: network_flow_log (phase: analysis)
+      Declared coverage is 70%; blind accounts/regions/workloads remain.
+      MITRE ATT&CK (Cloud): T1041 Exfiltration Over C2 Channel; T1021 Remote Services
+      Fix: Enable VPC/VNet flow logs on all production networks and retain them centrally.
+  [MEDIUM] Short retention: network_flow_log (phase: analysis)
+      Retention is 30 day(s); slow intrusions are usually found after 90 days.
+      MITRE ATT&CK (Cloud): T1041 Exfiltration Over C2 Channel; T1021 Remote Services
+      Fix: Enable VPC/VNet flow logs on all production networks and retain them centrally.
+  [LOW] No named owner: incident_timeline (phase: lessons_learned)
+      Unowned evidence pipelines break quietly and nobody is paged.
+      MITRE ATT&CK (Cloud): TA0005 Defense Evasion (timeline reconstruction)
+      Fix: Keep a single timestamped incident timeline/ticket record for every declared incident.
+
+Declared-data assessment only: this tool reads a JSON inventory and never connects to a cloud account.

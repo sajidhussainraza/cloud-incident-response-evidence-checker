@@ -1,0 +1,21 @@
+Cloud Incident Response Evidence Checker v1.0.0
+Estate: fintech production estate (synthetic)  Provider: aws
+Readiness score: 99.5/100  Grade: A  Verdict: READY
+Components (avg per evidence type): coverage 40.0/40, protection 44.9/45, freshness 14.6/15
+14/14 evidence types enabled; 0 finding(s), 0 critical.
+
+Gaps by incident-response phase:
+  preparation      score 99.5  present 0/0  missing: none
+                   note: Inferred from overall verified coverage; preparation is proven by tested, owned pipelines.
+  detection        score 100.0  present 5/5  missing: none
+  analysis         score 98.6  present 5/5  missing: none
+  containment      score 100.0  present 1/1  missing: none
+  eradication      score 100.0  present 0/0  missing: none
+                   note: Inferred from containment evidence (forensic inventory) plus audit logs.
+  recovery         score 100.0  present 1/1  missing: none
+  lessons_learned  score 100.0  present 2/2  missing: none
+
+Findings (most severe first):
+  None. Keep verifying collection on a schedule.
+
+Declared-data assessment only: this tool reads a JSON inventory and never connects to a cloud account.

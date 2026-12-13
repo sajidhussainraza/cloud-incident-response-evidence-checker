@@ -1,0 +1,28 @@
+{
+  "name": "startup single-account estate (synthetic)",
+  "provider": "gcp",
+  "sources": [
+    {
+      "type": "cloud_audit_log",
+      "enabled": true,
+      "retention_days": 14,
+      "immutable": false,
+      "centralized": false,
+      "time_synchronized": false,
+      "coverage_percent": 50,
+      "last_verified_days_ago": 240,
+      "owner": ""
+    },
+    {
+      "type": "load_balancer_log",
+      "enabled": true,
+      "retention_days": 7,
+      "immutable": false,
+      "centralized": false,
+      "time_synchronized": true,
+      "coverage_percent": 60,
+      "last_verified_days_ago": 180,
+      "owner": ""
+    }
+  ]
+}

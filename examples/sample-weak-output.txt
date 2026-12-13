@@ -1,0 +1,120 @@
+Cloud Incident Response Evidence Checker v1.0.0
+Estate: startup single-account estate (synthetic)  Provider: gcp
+Readiness score: 4.5/100  Grade: F  Verdict: BLIND
+Components (avg per evidence type): coverage 3.1/40, protection 1.0/45, freshness 0.4/15
+2/14 evidence types enabled; 25 finding(s), 4 critical.
+
+Gaps by incident-response phase:
+  preparation      score 4.5  present 0/0  missing: none
+                   note: Inferred from overall verified coverage; preparation is proven by tested, owned pipelines.
+  detection        score 4.4  present 1/5  missing: identity_signin_log, edr_telemetry, kubernetes_audit_log, email_gateway_log
+  analysis         score 8.2  present 1/5  missing: network_flow_log, dns_query_log, storage_access_log, database_audit_log
+  containment      score 0.0  present 0/1  missing: forensic_image_inventory
+  eradication      score 0.0  present 0/0  missing: none
+                   note: Inferred from containment evidence (forensic inventory) plus audit logs.
+  recovery         score 0.0  present 0/1  missing: backup_snapshot_catalog
+  lessons_learned  score 0.0  present 0/2  missing: incident_timeline, lessons_learned_register
+
+Findings (most severe first):
+  [CRITICAL] Missing evidence: backup_snapshot_catalog (phase: recovery)
+      No enabled backup snapshot catalog declared; recovery decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): T1490 Inhibit System Recovery; T1486 Data Encrypted for Impact
+      Fix: Maintain an immutable, inventoried snapshot/backup catalog with tested restore points.
+  [CRITICAL] Missing evidence: edr_telemetry (phase: detection)
+      No enabled edr telemetry declared; detection decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): T1059 Command and Scripting Interpreter; T1055 Process Injection
+      Fix: Deploy EDR to cloud workloads and forward process, file and network telemetry off-host.
+  [CRITICAL] Missing evidence: identity_signin_log (phase: detection)
+      No enabled identity signin log declared; detection decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): T1078 Valid Accounts; T1110 Brute Force
+      Fix: Collect IdP sign-in and token-issuance logs, including MFA outcomes and conditional-access decisions.
+  [CRITICAL] Missing evidence: storage_access_log (phase: analysis)
+      No enabled storage access log declared; analysis decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): T1530 Data from Cloud Storage; T1567 Exfiltration Over Web Service
+      Fix: Enable object-level access logging on storage buckets/containers holding sensitive data.
+  [HIGH] Evidence not immutable: cloud_audit_log (phase: detection)
+      An attacker with admin rights could delete or alter this evidence before responders see it.
+      MITRE ATT&CK (Cloud): T1078 Valid Accounts; T1562 Impair Defenses
+      Fix: Enable the provider audit trail in every account/region and ship it to a locked, central log account.
+  [HIGH] Partial coverage: cloud_audit_log (phase: detection)
+      Declared coverage is 50%; blind accounts/regions/workloads remain.
+      MITRE ATT&CK (Cloud): T1078 Valid Accounts; T1562 Impair Defenses
+      Fix: Enable the provider audit trail in every account/region and ship it to a locked, central log account.
+  [HIGH] Short retention: cloud_audit_log (phase: detection)
+      Retention is 14 day(s); slow intrusions are usually found after 90 days.
+      MITRE ATT&CK (Cloud): T1078 Valid Accounts; T1562 Impair Defenses
+      Fix: Enable the provider audit trail in every account/region and ship it to a locked, central log account.
+  [HIGH] Missing evidence: database_audit_log (phase: analysis)
+      No enabled database audit log declared; analysis decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): T1005 Data from Local System; T1213 Data from Information Repositories
+      Fix: Turn on database audit logging for authentication, privilege grants and bulk reads/exports.
+  [HIGH] Missing evidence: dns_query_log (phase: analysis)
+      No enabled dns query log declared; analysis decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): T1071.004 DNS; T1048 Exfiltration Over Alternative Protocol
+      Fix: Log resolver queries for workloads so DNS tunnelling and C2 lookups can be reconstructed.
+  [HIGH] Missing evidence: email_gateway_log (phase: detection)
+      No enabled email gateway log declared; detection decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): T1566 Phishing
+      Fix: Retain mail-gateway delivery, click and verdict logs to scope phishing incidents.
+  [HIGH] Missing evidence: forensic_image_inventory (phase: containment)
+      No enabled forensic image inventory declared; containment decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): T1070 Indicator Removal; T1562 Impair Defenses
+      Fix: Predefine how disk/memory images are captured, hashed and stored before an incident forces improvisation.
+  [HIGH] Missing evidence: incident_timeline (phase: lessons_learned)
+      No enabled incident timeline declared; lessons_learned decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): TA0005 Defense Evasion (timeline reconstruction)
+      Fix: Keep a single timestamped incident timeline/ticket record for every declared incident.
+  [HIGH] Missing evidence: kubernetes_audit_log (phase: detection)
+      No enabled kubernetes audit log declared; detection decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): T1610 Deploy Container; T1609 Container Administration Command
+      Fix: Enable the Kubernetes API audit log and forward it outside the cluster.
+  [HIGH] Missing evidence: lessons_learned_register (phase: lessons_learned)
+      No enabled lessons learned register declared; lessons_learned decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): TA0005 Defense Evasion (detection improvement loop)
+      Fix: Record post-incident actions and verify each detection/evidence gap found is actually closed.
+  [HIGH] Evidence not immutable: load_balancer_log (phase: analysis)
+      An attacker with admin rights could delete or alter this evidence before responders see it.
+      MITRE ATT&CK (Cloud): T1190 Exploit Public-Facing Application
+      Fix: Keep load-balancer / API-gateway access logs with source IP, path, status and user agent.
+  [HIGH] Missing evidence: network_flow_log (phase: analysis)
+      No enabled network flow log declared; analysis decisions would rely on guesswork.
+      MITRE ATT&CK (Cloud): T1041 Exfiltration Over C2 Channel; T1021 Remote Services
+      Fix: Enable VPC/VNet flow logs on all production networks and retain them centrally.
+  [MEDIUM] Clock sync not assured: cloud_audit_log (phase: detection)
+      Unsynchronized timestamps make a defensible incident timeline hard to build.
+      MITRE ATT&CK (Cloud): T1078 Valid Accounts; T1562 Impair Defenses
+      Fix: Enable the provider audit trail in every account/region and ship it to a locked, central log account.
+  [MEDIUM] Collection not verified recently: cloud_audit_log (phase: detection)
+      Last verified 240 day(s) ago; silent pipeline failures go unnoticed.
+      MITRE ATT&CK (Cloud): T1078 Valid Accounts; T1562 Impair Defenses
+      Fix: Enable the provider audit trail in every account/region and ship it to a locked, central log account.
+  [MEDIUM] Evidence not centralized: cloud_audit_log (phase: detection)
+      Logs left in the compromised account can be lost with it and slow cross-account correlation.
+      MITRE ATT&CK (Cloud): T1078 Valid Accounts; T1562 Impair Defenses
+      Fix: Enable the provider audit trail in every account/region and ship it to a locked, central log account.
+  [MEDIUM] Collection not verified recently: load_balancer_log (phase: analysis)
+      Last verified 180 day(s) ago; silent pipeline failures go unnoticed.
+      MITRE ATT&CK (Cloud): T1190 Exploit Public-Facing Application
+      Fix: Keep load-balancer / API-gateway access logs with source IP, path, status and user agent.
+  [MEDIUM] Evidence not centralized: load_balancer_log (phase: analysis)
+      Logs left in the compromised account can be lost with it and slow cross-account correlation.
+      MITRE ATT&CK (Cloud): T1190 Exploit Public-Facing Application
+      Fix: Keep load-balancer / API-gateway access logs with source IP, path, status and user agent.
+  [MEDIUM] Partial coverage: load_balancer_log (phase: analysis)
+      Declared coverage is 60%; blind accounts/regions/workloads remain.
+      MITRE ATT&CK (Cloud): T1190 Exploit Public-Facing Application
+      Fix: Keep load-balancer / API-gateway access logs with source IP, path, status and user agent.
+  [MEDIUM] Short retention: load_balancer_log (phase: analysis)
+      Retention is 7 day(s); slow intrusions are usually found after 90 days.
+      MITRE ATT&CK (Cloud): T1190 Exploit Public-Facing Application
+      Fix: Keep load-balancer / API-gateway access logs with source IP, path, status and user agent.
+  [LOW] No named owner: cloud_audit_log (phase: detection)
+      Unowned evidence pipelines break quietly and nobody is paged.
+      MITRE ATT&CK (Cloud): T1078 Valid Accounts; T1562 Impair Defenses
+      Fix: Enable the provider audit trail in every account/region and ship it to a locked, central log account.
+  [LOW] No named owner: load_balancer_log (phase: analysis)
+      Unowned evidence pipelines break quietly and nobody is paged.
+      MITRE ATT&CK (Cloud): T1190 Exploit Public-Facing Application
+      Fix: Keep load-balancer / API-gateway access logs with source IP, path, status and user agent.
+
+Declared-data assessment only: this tool reads a JSON inventory and never connects to a cloud account.
